@@ -129,13 +129,21 @@
   @media (max-width:460px){ .stats-grid{grid-template-columns:1fr} }
 
   /* ---------- Trusted ---------- */
-  .trusted{padding:52px 0 10px;text-align:center}
-  .trusted .t-label{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.3em;color:var(--ink-soft);margin:0 0 26px}
-  .trusted-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 44px}
-  .trusted-row a,.trusted-row .t-item{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:17.5px;letter-spacing:-.01em;min-height:44px}
-  .trusted-row a:hover{color:var(--green)}
-  .trusted-row .arr{color:var(--gold);font-size:13px;font-weight:800}
-  .tag-pill{font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.14em;color:var(--green);border:1px solid #b9cdbd;background:#f0f4ec;border-radius:999px;padding:5px 11px;font-weight:700}
+  .trusted{padding:52px 0 10px}
+  .trusted .t-label{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.3em;color:var(--ink-soft);margin:0 0 26px;text-align:center}
+  .brand-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media (max-width:900px){ .brand-grid{grid-template-columns:repeat(3,1fr)} }
+  @media (max-width:640px){ .brand-grid{grid-template-columns:repeat(2,1fr)} }
+  .brand-tile{display:flex;align-items:center;gap:13px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;min-height:68px;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+  .brand-tile:hover{transform:translateY(-3px);border-color:#c3b184;box-shadow:0 16px 32px -18px rgba(23,20,16,.3)}
+  .brand-tile .mono{width:40px;height:40px;flex:none;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:13px;letter-spacing:.01em}
+  .brand-tile .mono.green{background:#dcebe2;color:var(--green)}
+  .brand-tile .mono.gold{background:#f3e6c8;color:#96690d}
+  .brand-tile .mono.sage{background:#e2e8d5;color:#4c6b1f}
+  .brand-tile .bname{font-weight:800;font-size:16.5px;letter-spacing:-.015em;line-height:1.2;flex:1}
+  .brand-tile .bt-arr{color:var(--gold);font-weight:800;font-size:15px;flex:none;transition:transform .15s ease}
+  .brand-tile:hover .bt-arr{transform:translate(2px,-2px)}
+  @media (max-width:420px){ .brand-tile{padding:14px;gap:10px} .brand-tile .bname{font-size:15px} .brand-tile .mono{width:34px;height:34px;font-size:11.5px;border-radius:9px} }
 
   /* ---------- Section heads ---------- */
   section.block{padding:92px 0}
@@ -177,6 +185,10 @@
   .proj a.plink{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-weight:700;text-decoration:none;font-size:14.5px;min-height:40px}
   .proj a.plink:hover{text-decoration:underline}
   .proj .plink-note{color:var(--ink-soft);font-size:14px;font-weight:600}
+  a.proj{text-decoration:none}
+  a.proj.brand-card{justify-content:center;min-height:118px}
+  .proj .ext{width:38px;height:38px;flex:none;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--green);transition:background .15s ease,color .15s ease,border-color .15s ease}
+  a.proj:hover .ext{background:var(--green);color:#fff;border-color:var(--green)}
 
   /* ---------- Video clients ---------- */
   .video-band{background:var(--dark);color:#eceadf;border-radius:24px;padding:52px 48px;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;box-shadow:var(--shadow)}
@@ -287,7 +299,7 @@
     <div class="wrap">
       <div class="stats-grid">
         <div class="stat reveal"><b><span class="count" data-to="7">7</span></b><p>Live projects on the web right now — products, client sites and tools</p></div>
-        <div class="stat reveal d1"><b><span class="count" data-to="5">5</span></b><p>Brands I work with — in Pakistan and beyond</p></div>
+        <div class="stat reveal d1"><b><span class="count" data-to="7">7</span></b><p>Brands I work with — in Pakistan and beyond</p></div>
         <div class="stat reveal d2"><b><span class="count" data-to="2">2</span><sup>+</sup></b><p>Crafts under one roof: full-stack development and proper video editing</p></div>
         <div class="stat reveal d3"><b><span class="count" data-to="1">1</span></b><p>Person you work with, start to finish — no hand-offs, no agency markup</p></div>
       </div>
@@ -298,12 +310,14 @@
   <section class="trusted" id="brands-strip">
     <div class="wrap">
       <p class="t-label reveal">BRANDS I WORK WITH</p>
-      <div class="trusted-row reveal d1">
-        <span class="t-item">MAC &amp; CO</span>
-        <span class="t-item">Tax Ustad Pakistan</span>
-        <span class="t-item">MotoGENZ</span>
-        <span class="t-item">Noor &amp; Huda Associates</span>
-        <span class="t-item">MyOvertimePay</span>
+      <div class="brand-grid reveal d1">
+        <a class="brand-tile" href="https://mac-tax.com/" target="_blank" rel="noopener" aria-label="MAC & CO — visit website (opens in new tab)"><span class="mono green">M</span><span class="bname">MAC &amp; CO</span><span class="bt-arr" aria-hidden="true">↗</span></a>
+        <a class="brand-tile" href="https://taxustadpakistan.com/" target="_blank" rel="noopener" aria-label="Tax Ustad Pakistan — visit website (opens in new tab)"><span class="mono gold">TU</span><span class="bname">Tax Ustad Pakistan</span><span class="bt-arr" aria-hidden="true">↗</span></a>
+        <a class="brand-tile" href="https://motogenz.shop/" target="_blank" rel="noopener" aria-label="MotoGENZ — visit website (opens in new tab)"><span class="mono sage">MG</span><span class="bname">MotoGENZ</span><span class="bt-arr" aria-hidden="true">↗</span></a>
+        <a class="brand-tile" href="https://www.instagram.com/noorandhudaassociates/" target="_blank" rel="noopener" aria-label="Noor & Huda Associates — visit Instagram (opens in new tab)"><span class="mono green">NH</span><span class="bname">Noor &amp; Huda Associates</span><span class="bt-arr" aria-hidden="true">↗</span></a>
+        <a class="brand-tile" href="https://myovertimepay.com/" target="_blank" rel="noopener" aria-label="MyOvertimePay — visit website (opens in new tab)"><span class="mono gold">MO</span><span class="bname">MyOvertimePay</span><span class="bt-arr" aria-hidden="true">↗</span></a>
+        <a class="brand-tile" href="https://apexltdandllc.com/" target="_blank" rel="noopener" aria-label="Apex — visit website (opens in new tab)"><span class="mono sage">AP</span><span class="bname">Apex</span><span class="bt-arr" aria-hidden="true">↗</span></a>
+        <a class="brand-tile" href="https://ashe.com.pk/" target="_blank" rel="noopener" aria-label="ASHÉ — visit website (opens in new tab)"><span class="mono green">AS</span><span class="bname">ASHÉ</span><span class="bt-arr" aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
@@ -348,31 +362,27 @@
         <p class="side">The brands I work with — in Pakistan and beyond.</p>
       </div>
       <div class="proj-grid">
-        <article class="proj reveal">
-          <h3>MAC &amp; CO</h3>
-          <p>Tax consultancy.</p>
-          <span class="plink-note">Brand I work with</span>
-        </article>
-        <article class="proj reveal d1">
-          <h3>Tax Ustad Pakistan</h3>
-          <p>Tax education, in clear and plain language.</p>
-          <span class="plink-note">Brand I work with</span>
-        </article>
-        <article class="proj reveal">
-          <h3>MotoGENZ</h3>
-          <p>Heavy-bike gear and accessories.</p>
-          <span class="plink-note">Brand I work with</span>
-        </article>
-        <article class="proj reveal d1">
-          <h3>Noor &amp; Huda Associates</h3>
-          <p>Law firm.</p>
-          <span class="plink-note">Brand I work with</span>
-        </article>
-        <article class="proj reveal">
-          <h3>MyOvertimePay</h3>
-          <p>Overtime-pay calculators for US workers.</p>
-          <span class="plink-note">Brand I work with</span>
-        </article>
+        <a class="proj brand-card reveal" href="https://mac-tax.com/" target="_blank" rel="noopener" aria-label="MAC & CO — visit website (opens in new tab)">
+          <div class="proj-top"><h3>MAC &amp; CO</h3><span class="ext"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
+        </a>
+        <a class="proj brand-card reveal d1" href="https://taxustadpakistan.com/" target="_blank" rel="noopener" aria-label="Tax Ustad Pakistan — visit website (opens in new tab)">
+          <div class="proj-top"><h3>Tax Ustad Pakistan</h3><span class="ext"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
+        </a>
+        <a class="proj brand-card reveal" href="https://motogenz.shop/" target="_blank" rel="noopener" aria-label="MotoGENZ — visit website (opens in new tab)">
+          <div class="proj-top"><h3>MotoGENZ</h3><span class="ext"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
+        </a>
+        <a class="proj brand-card reveal d1" href="https://www.instagram.com/noorandhudaassociates/" target="_blank" rel="noopener" aria-label="Noor & Huda Associates — visit Instagram (opens in new tab)">
+          <div class="proj-top"><h3>Noor &amp; Huda Associates</h3><span class="ext"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
+        </a>
+        <a class="proj brand-card reveal" href="https://myovertimepay.com/" target="_blank" rel="noopener" aria-label="MyOvertimePay — visit website (opens in new tab)">
+          <div class="proj-top"><h3>MyOvertimePay</h3><span class="ext"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
+        </a>
+        <a class="proj brand-card reveal d1" href="https://apexltdandllc.com/" target="_blank" rel="noopener" aria-label="Apex — visit website (opens in new tab)">
+          <div class="proj-top"><h3>Apex</h3><span class="ext"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
+        </a>
+        <a class="proj brand-card reveal" href="https://ashe.com.pk/" target="_blank" rel="noopener" aria-label="ASHÉ — visit website (opens in new tab)">
+          <div class="proj-top"><h3>ASHÉ</h3><span class="ext"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
+        </a>
         <article class="proj proj-cta reveal d1">
           <h3>Your brand</h3>
           <p>Have a project in mind? Tell me what you are building.</p>
